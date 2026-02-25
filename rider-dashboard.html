@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Dashboard - FastGo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            overflow-y: hidden;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            z-index: 50;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .dashboard-nav {
+            padding: var(--space-md) 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .dashboard-nav ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dashboard-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem var(--space-xl);
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .dashboard-nav a:hover,
+        .dashboard-nav a.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-left-color: var(--success);
+        }
+
+        .sidebar-footer {
+            padding: var(--space-xl);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .topbar {
+            height: 80px;
+            padding: 0 var(--space-xl);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .dashboard-view {
+            display: none;
+            padding: var(--space-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .dashboard-view.active-view {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            .dashboard-nav {
+                display: flex;
+                overflow-x: auto;
+                padding: 0;
+                white-space: nowrap;
+            }
+
+            .dashboard-nav ul {
+                flex-direction: row;
+            }
+
+            .dashboard-nav a {
+                border-right: 3px solid transparent;
+                border-left: none;
+            }
+
+            .dashboard-nav a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--success);
+            }
+
+            body {
+                overflow-y: auto;
+            }
+
+            .main-content {
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo" style="font-size: 1.5rem;">
+                    <i class="fa-solid fa-bolt" style="color: var(--success);"></i> FastGo Rider
+                </a>
+            </div>
+
+            <nav class="dashboard-nav">
+                <ul>
+                    <li><a href="#" data-view="view-overview" class="active"><i class="fa-solid fa-house"></i>
+                            Overview</a></li>
+                    <li><a href="#" data-view="view-available"><i class="fa-solid fa-list-check"></i> Available
+                            Orders</a></li>
+                    <li><a href="#" data-view="view-active"><i class="fa-solid fa-motorcycle"></i> Active Delivery</a>
+                    </li>
+                    <li><a href="#" data-view="view-earnings"><i class="fa-solid fa-wallet"></i> Earnings</a></li>
+                    <li><a href="#" data-view="view-profile"><i class="fa-solid fa-user"></i> Profile</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="flex items-center gap-sm mb-4"
+                    style="margin-bottom: 1rem; color: var(--success); font-size: 0.875rem; font-weight: 500;">
+                    <div
+                        style="width: 10px; height: 10px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success);">
+                    </div> You are Online
+                </div>
+                <button class="btn btn-secondary"
+                    style="width: 100%; display: flex; gap: 0.5rem; justify-content: center;" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content relative">
+            <div class="blob-bg blob-2" style="top: -20%; right: -10%; opacity: 0.1; background: var(--success);"></div>
+
+            <header class="topbar">
+                <div>
+                    <h2 style="font-size: 1.25rem; margin: 0;">Rider Dashboard</h2>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.875rem; font-weight: 600;" class="user-name-display">Loading...</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary);">Rider Account</p>
+                    </div>
+                    <div
+                        style="width: 40px; height: 40px; border-radius: 50%; background: var(--success); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white;">
+                        R
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW: Overview -->
+            <section id="view-overview" class="dashboard-view active-view">
+                <div style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Ready to ride, <span
+                            class="text-gradient user-name-display"
+                            style="background: linear-gradient(135deg, var(--success), #4ade80); -webkit-background-clip: text; background-clip: text;">Rider</span>?
+                    </h1>
+                    <p style="color: var(--text-secondary);">Let's make some money today.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-lg" style="margin-bottom: 3rem;">
+                    <div class="glass-card"
+                        style="padding: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.25rem;">Total
+                                Earnings</p>
+                            <h3 style="font-size: 1.5rem; color: var(--success);" id="rider-earnings">₦0.00</h3>
+                        </div>
+                        <div
+                            style="width: 48px; height: 48px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-card"
+                        style="padding: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.25rem;">Trips
+                                Completed</p>
+                            <h3 style="font-size: 1.5rem;" id="rider-trips">0</h3>
+                        </div>
+                        <div
+                            style="width: 48px; height: 48px; border-radius: 50%; background: rgba(59, 130, 246, 0.1); color: var(--info); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- VIEW: Available Orders -->
+            <section id="view-available" class="dashboard-view">
+                <div style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Available Orders Near You</h2>
+                    <p style="color: var(--text-secondary);">Accept an order to start earning.</p>
+                </div>
+
+                <div id="available-orders-list" class="grid md:grid-cols-2 gap-lg">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- VIEW: Active Delivery -->
+            <section id="view-active" class="dashboard-view">
+                <div style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Current Delivery</h2>
+                    <p style="color: var(--text-secondary);">Update the status as you progress.</p>
+                </div>
+
+                <div id="active-delivery-view" style="max-width: 800px;">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- VIEW: Earnings & History -->
+            <section id="view-earnings" class="dashboard-view">
+                <div style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Earnings & History</h2>
+                    <p style="color: var(--text-secondary);">Your payouts and completed trips.</p>
+                </div>
+
+                <div class="glass-card mb-4" style="text-align: center; padding: 2rem; margin-bottom: 2rem;">
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Total Lifetime Earnings</p>
+                    <h1 style="font-size: 3rem; color: var(--success);" id="rider-history-earnings">₦0.00</h1>
+                </div>
+
+                <div class="glass-card" style="padding: 0;">
+                    <div
+                        style="padding: 1.5rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="margin: 0;">Completed Deliveries</h3>
+                        <span class="badge badge-success" id="rider-history-count">0 Trips</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <thead>
+                                <tr
+                                    style="border-bottom: 1px solid var(--glass-border); color: var(--text-secondary); font-size: 0.875rem;">
+                                    <th style="padding: 1rem;">Order ID</th>
+                                    <th style="padding: 1rem;">Date</th>
+                                    <th style="padding: 1rem;">Route</th>
+                                    <th style="padding: 1rem;">Earned</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rider-history-list">
+                                <!-- Populated by JS -->
+                                <tr>
+                                    <td colspan="4"
+                                        style="text-align: center; padding: 2rem; color: var(--text-muted);">No
+                                        completed deliveries yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Profile -->
+            <section id="view-profile" class="dashboard-view">
+                <div style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Rider Profile</h2>
+                </div>
+
+                <div class="glass-card" style="padding: 0;">
+                    <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
+                        <i class="fa-solid fa-id-card"
+                            style="font-size: 3rem; margin-bottom: 1rem; color: var(--glass-border);"></i>
+                        <p>Profile settings functionality pending.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>

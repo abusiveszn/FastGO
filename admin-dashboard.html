@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FastGo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            overflow-y: hidden;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            z-index: 50;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .dashboard-nav {
+            padding: var(--space-md) 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .dashboard-nav ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dashboard-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem var(--space-xl);
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .dashboard-nav a:hover,
+        .dashboard-nav a.active {
+            background: rgba(236, 72, 153, 0.1);
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+
+        .sidebar-footer {
+            padding: var(--space-xl);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .topbar {
+            height: 80px;
+            padding: 0 var(--space-xl);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .dashboard-view {
+            display: none;
+            padding: var(--space-xl);
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .dashboard-view.active-view {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom: 1px solid var(--glass-border);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            .dashboard-nav {
+                display: flex;
+                overflow-x: auto;
+                padding: 0;
+                white-space: nowrap;
+            }
+
+            .dashboard-nav ul {
+                flex-direction: row;
+            }
+
+            .dashboard-nav a {
+                border-right: 3px solid transparent;
+                border-left: none;
+            }
+
+            .dashboard-nav a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--accent);
+            }
+
+            body {
+                overflow-y: auto;
+            }
+
+            .main-content {
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo" style="font-size: 1.5rem;">
+                    <i class="fa-solid fa-shield-halved" style="color: var(--accent);"></i> FastGo Admin
+                </a>
+            </div>
+
+            <nav class="dashboard-nav">
+                <ul>
+                    <li><a href="#" data-view="view-overview" class="active"><i class="fa-solid fa-chart-line"></i>
+                            Dashboard</a></li>
+                    <li><a href="#" data-view="view-users"><i class="fa-solid fa-users"></i> Manage Users</a></li>
+                    <li><a href="#" data-view="view-deliveries"><i class="fa-solid fa-boxes-stacked"></i> All
+                            Deliveries</a></li>
+                    <li><a href="#" data-view="view-reports"><i class="fa-solid fa-file-invoice"></i> Reports</a></li>
+                    <li><a href="#" data-view="view-settings"><i class="fa-solid fa-gear"></i> System Settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary"
+                    style="width: 100%; display: flex; gap: 0.5rem; justify-content: center;" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content relative">
+            <div class="blob-bg blob-2" style="top: -20%; right: -10%; opacity: 0.1; background: var(--accent);"></div>
+
+            <header class="topbar">
+                <div>
+                    <h2 style="font-size: 1.25rem; margin: 0;">Admin Portal</h2>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.875rem; font-weight: 600;" class="user-name-display">Loading...</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary);">Super Admin</p>
+                    </div>
+                    <div
+                        style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white;">
+                        A
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW: Overview -->
+            <section id="view-overview" class="dashboard-view active-view" style="display: block;">
+                <div style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">System Overview</h1>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-lg" style="margin-bottom: 3rem;" id="admin-stats">
+                    <div class="glass-card" style="padding: 1.5rem;">
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Gross
+                            Revenue</p>
+                        <h3 style="font-size: 2rem; color: var(--brand-primary);" id="stat-revenue">₦0.00</h3>
+                    </div>
+                    <div class="glass-card" style="padding: 1.5rem;">
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Active
+                            Deliveries</p>
+                        <h3 style="font-size: 2rem; color: var(--success);" id="stat-active">0</h3>
+                    </div>
+                    <div class="glass-card" style="padding: 1.5rem;">
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Pending
+                            Orders</p>
+                        <h3 style="font-size: 2rem; color: var(--warning);" id="stat-pending">0</h3>
+                    </div>
+                    <div class="glass-card" style="padding: 1.5rem;">
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Total Users
+                        </p>
+                        <h3 style="font-size: 2rem;" id="stat-users">0</h3>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-xl">
+                    <div class="glass-card" style="grid-column: span 2;">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Recent Global Deliveries</h3>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Tracking ID</th>
+                                        <th>Status</th>
+                                        <th>Route</th>
+                                        <th>Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-deliveries-list">
+                                    <!-- JS Injected -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem;">User Management</h3>
+                        <div id="admin-users-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <!-- JS Injected -->
+                        </div>
+                        <button class="btn btn-secondary mt-4" style="width: 100%; margin-top: 1rem;"
+                            onclick="document.querySelector('[data-view=\'view-users\']').click()">View All
+                            Users</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Users -->
+            <section id="view-users" class="dashboard-view">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem;">Manage Platform Users</h2>
+                <div class="glass-card" style="padding: 0;">
+                    <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
+                        <i class="fa-solid fa-users-gear"
+                            style="font-size: 3rem; margin-bottom: 1rem; color: var(--glass-border);"></i>
+                        <p>Advanced user filtering, banning, and approval functionality pending Phase 5.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Deliveries -->
+            <section id="view-deliveries" class="dashboard-view">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem;">All Deliveries Database</h2>
+                <div class="glass-card" style="padding: 0;">
+                    <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
+                        <i class="fa-solid fa-database"
+                            style="font-size: 3rem; margin-bottom: 1rem; color: var(--glass-border);"></i>
+                        <p>Delivery history logs and dispute resolution module pending Phase 5.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Reports -->
+            <section id="view-reports" class="dashboard-view">
+                <h2 style="font-size: 2rem; margin-bottom: 2rem;">Financial Reports</h2>
+                <div class="glass-card" style="padding: 0;">
+                    <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
+                        <i class="fa-solid fa-chart-pie"
+                            style="font-size: 3rem; margin-bottom: 1rem; color: var(--glass-border);"></i>
+                        <p>Exportable CSV and PDF reports pending Phase 4.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>

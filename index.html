@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastGo - Premium Delivery Logistics</title>
+    <meta name="description" content="Fast, reliable, and premium delivery service. Track your packages in real-time.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Decorative Background Blobs -->
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-bolt text-gradient"></i>
+                <span>Fast<span style="color: var(--text-primary)">Go</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#riders">Our Riders</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="section-padding"
+        style="min-height: 100vh; display: flex; align-items: center; padding-top: 120px;">
+        <div class="container grid md:grid-cols-2 gap-xl items-center">
+            <div class="hero-content fade-in">
+                <div class="badge badge-warning mb-4" style="display: inline-block; margin-bottom: 1rem;">
+                    <i class="fa-solid fa-rocket"></i> Lightning Fast Delivery
+                </div>
+                <h1 style="font-size: 4rem; margin-bottom: 1.5rem;">
+                    Deliver your packages <br>
+                    <span class="text-gradient">Faster than Ever</span>
+                </h1>
+                <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                    The revolutionary logistics network connecting you with instant couriers. Track in real-time, pay
+                    securely, and never miss a delivery.
+                </p>
+                <div class="flex gap-md">
+                    <a href="register.html" class="btn btn-primary"
+                        style="padding: 1rem 2rem; font-size: 1.125rem;">Ship Now</a>
+                    <a href="#how-it-works" class="btn btn-secondary"
+                        style="padding: 1rem 2rem; font-size: 1.125rem;">Learn More</a>
+                </div>
+                <div class="flex items-center gap-md mt-8" style="margin-top: 3rem;">
+                    <div class="flex" style="color: #f59e0b;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-secondary"><strong>4.9/5</strong> from over 10,000+ users</p>
+                </div>
+            </div>
+            <div class="hero-image slide-up stagger-2 relative" style="position: relative;">
+                <!-- Wait, instead of an image, we can build a cool illustrative glass card overlay or use a generic abstract placeholder box until images are generated -->
+                <div class="glass-card"
+                    style="position: relative; z-index: 2; border: 1px solid rgba(249, 115, 22, 0.3); background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));">
+                    <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fa-solid fa-location-crosshairs text-primary" style="color: var(--brand-primary)"></i>
+                        Live Tracking
+                    </h3>
+                    <div class="tracking-timeline"
+                        style="display: flex; flex-direction: column; gap: 1.5rem; position: relative;">
+                        <div
+                            style="position: absolute; left: 11px; top: 10px; bottom: 10px; width: 2px; background: var(--bg-tertiary); z-index: 1;">
+                        </div>
+
+                        <div class="timeline-item flex items-center gap-md" style="position: relative; z-index: 2;">
+                            <div
+                                style="width: 24px; height: 24px; border-radius: 50%; background: var(--success); border: 4px solid var(--bg-secondary); box-shadow: 0 0 10px var(--success);">
+                            </div>
+                            <div>
+                                <p style="font-size: 0.875rem; color: var(--text-secondary);">10:30 AM</p>
+                                <p style="font-weight: 500;">Package Picked Up</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item flex items-center gap-md" style="position: relative; z-index: 2;">
+                            <div
+                                style="width: 24px; height: 24px; border-radius: 50%; background: var(--brand-primary); border: 4px solid var(--bg-secondary); box-shadow: 0 0 10px var(--brand-primary); animation: pulse 2s infinite;">
+                            </div>
+                            <div>
+                                <p style="font-size: 0.875rem; color: var(--text-secondary);">Current Status</p>
+                                <p style="font-weight: 500; color: var(--brand-primary);">In Transit - 5 mins away</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item flex items-center gap-md" style="position: relative; z-index: 2;">
+                            <div
+                                style="width: 24px; height: 24px; border-radius: 50%; background: var(--bg-tertiary); border: 4px solid var(--bg-secondary);">
+                            </div>
+                            <div>
+                                <p style="font-size: 0.875rem; color: var(--text-secondary);">Estimated</p>
+                                <p style="font-weight: 500; color: var(--text-muted);">Delivery</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: space-between;">
+                        <div class="flex items-center gap-sm">
+                            <div
+                                style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center;">
+                                <i class="fa-solid fa-motorcycle"></i>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.875rem; font-weight: 600;">Mike R.</p>
+                                <p style="font-size: 0.75rem; color: var(--text-secondary);">Your Rider</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary"
+                            style="padding: 0.5rem 1rem; border-radius: var(--radius-md);">
+                            <i class="fa-solid fa-phone"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how-it-works" class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;" class="animate-on-scroll">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">How FastGo Works</h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Three simple steps to get
+                    your items from point A to point B securely.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-xl">
+                <div class="glass-card animate-on-scroll stagger-1" style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; border-radius: 50%; background: rgba(249, 115, 22, 0.1); color: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem;">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 style="margin-bottom: 1rem;">1. Create Delivery</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Enter your pickup and dropoff details,
+                        package type, and get instant pricing.</p>
+                </div>
+
+                <div class="glass-card animate-on-scroll stagger-2" style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; border-radius: 50%; background: rgba(139, 92, 246, 0.1); color: var(--brand-secondary); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem;">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <h3 style="margin-bottom: 1rem;">2. Rider Assigned</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Our smart system matches you with the
+                        nearest rider for lightning-fast pickup.</p>
+                </div>
+
+                <div class="glass-card animate-on-scroll stagger-3" style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem;">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 style="margin-bottom: 1rem;">3. Live Track</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Watch your package move in real-time on
+                        our map until safely delivered.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Riders Section -->
+    <section id="riders" class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;" class="animate-on-scroll">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Meet Our Top Riders</h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Dedicated professionals
+                    bringing you the best delivery experience.</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-xl">
+                <div class="glass-card animate-on-scroll stagger-1" style="text-align: center; padding: 2rem;">
+                    <div
+                        style="width: 100px; height: 100px; border-radius: 50%; background: var(--bg-tertiary); margin: 0 auto 1rem; border: 2px solid var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; overflow: hidden;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">Michael T.</h4>
+                    <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">5.0 <i
+                            class="fa-solid fa-star text-warning" style="color: var(--warning)"></i> (1,240 deliveries)
+                    </p>
+                    <span class="badge badge-success">Top Rated</span>
+                </div>
+                <div class="glass-card animate-on-scroll stagger-2" style="text-align: center; padding: 2rem;">
+                    <div
+                        style="width: 100px; height: 100px; border-radius: 50%; background: var(--bg-tertiary); margin: 0 auto 1rem; border: 2px solid var(--brand-secondary); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; overflow: hidden;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">Sarah W.</h4>
+                    <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">4.9 <i
+                            class="fa-solid fa-star text-warning" style="color: var(--warning)"></i> (980 deliveries)
+                    </p>
+                    <span class="badge badge-info">Fastest</span>
+                </div>
+                <div class="glass-card animate-on-scroll stagger-3" style="text-align: center; padding: 2rem;">
+                    <div
+                        style="width: 100px; height: 100px; border-radius: 50%; background: var(--bg-tertiary); margin: 0 auto 1rem; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; overflow: hidden;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">David K.</h4>
+                    <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">4.8 <i
+                            class="fa-solid fa-star text-warning" style="color: var(--warning)"></i> (850 deliveries)
+                    </p>
+                    <span class="badge badge-warning">Rising Star</span>
+                </div>
+                <div class="glass-card animate-on-scroll stagger-4" style="text-align: center; padding: 2rem;">
+                    <div
+                        style="width: 100px; height: 100px; border-radius: 50%; background: var(--bg-tertiary); margin: 0 auto 1rem; border: 2px solid var(--success); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; overflow: hidden;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">Jessica L.</h4>
+                    <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">4.9 <i
+                            class="fa-solid fa-star text-warning" style="color: var(--warning)"></i> (1,100 deliveries)
+                    </p>
+                    <span class="badge badge-success">Top Rated</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;" class="animate-on-scroll">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Transparent Pricing</h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">No hidden fees. Pay only for
+                    what you need.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-xl">
+                <!-- Basic -->
+                <div class="glass-card animate-on-scroll stagger-1" style="display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Standard</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">For non-urgent packages.</p>
+                    <div style="font-size: 3rem; font-weight: 700; margin-bottom: 1.5rem;">₦1500<span
+                            style="font-size: 1rem; color: var(--text-secondary); font-weight: 400;">/base</span></div>
+                    <ul style="flex-grow: 1; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> Delivery within 4 hours</li>
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> Basic tracking</li>
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> Up to 5kg</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-secondary" style="width: 100%;">Select Standard</a>
+                </div>
+                <!-- Premium -->
+                <div class="glass-card animate-on-scroll stagger-2"
+                    style="display: flex; flex-direction: column; border-color: var(--brand-primary); transform: scale(1.05); position: relative; z-index: 10; background: linear-gradient(180deg, var(--glass-bg), rgba(249, 115, 22, 0.05));">
+                    <div
+                        style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--brand-primary); padding: 0.25rem 1rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; color: white;">
+                        MOST POPULAR</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--brand-primary);">Express</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">When you need it there fast.</p>
+                    <div style="font-size: 3rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--brand-primary);">
+                        ₦3000<span style="font-size: 1rem; color: var(--text-secondary); font-weight: 400;">/base</span>
+                    </div>
+                    <ul style="flex-grow: 1; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> Delivery under 60 mins</li>
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> Live GPS tracking</li>
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> VIP Support</li>
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> Up to 15kg</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-primary" style="width: 100%;">Get Express</a>
+                </div>
+                <!-- Heavy -->
+                <div class="glass-card animate-on-scroll stagger-3" style="display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Heavy Duty</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">For large or bulky items.</p>
+                    <div style="font-size: 3rem; font-weight: 700; margin-bottom: 1.5rem;">₦8000<span
+                            style="font-size: 1rem; color: var(--text-secondary); font-weight: 400;">/base</span></div>
+                    <ul style="flex-grow: 1; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> Van/Truck delivery</li>
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> Scheduled pickup</li>
+                        <li><i class="fa-solid fa-check text-success"
+                                style="color: var(--success); margin-right: 0.5rem;"></i> Insurance included</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-secondary" style="width: 100%;">Book Heavy Duty</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;" class="animate-on-scroll">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">What Our Clients Say</h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Don't just take our word for
+                    it.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-xl">
+                <div class="glass-card animate-on-scroll stagger-1">
+                    <div class="flex" style="color: var(--warning); margin-bottom: 1rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 1.5rem; color: var(--text-secondary);">"FastGo
+                        completely changed how we handle our local e-commerce deliveries. Our items always arrive in
+                        perfect condition."</p>
+                    <div class="flex items-center gap-sm">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg-tertiary); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600; font-size: 0.875rem;">James Oliver</p>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary);">Boutique Owner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card animate-on-scroll stagger-2">
+                    <div class="flex" style="color: var(--warning); margin-bottom: 1rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 1.5rem; color: var(--text-secondary);">"I forgot my
+                        passport at home and needed it at the airport. A FastGo rider got it to me in 25 minutes.
+                        Lifesavers!"</p>
+                    <div class="flex items-center gap-sm">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg-tertiary); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600; font-size: 0.875rem;">Emily Chen</p>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary);">Frequent Traveler</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card animate-on-scroll stagger-3">
+                    <div class="flex" style="color: var(--warning); margin-bottom: 1rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 1.5rem; color: var(--text-secondary);">"The live
+                        tracking feature let my clients know exactly when their documents will arrive. Highly
+                        professional service."</p>
+                    <div class="flex items-center gap-sm">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg-tertiary); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600; font-size: 0.875rem;">Robert Hughes</p>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary);">Law Firm Partner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="glass-card animate-on-scroll"
+                style="text-align: center; background: linear-gradient(145deg, var(--bg-secondary), rgba(249, 115, 22, 0.05)); border-color: rgba(249, 115, 22, 0.2); padding: 4rem 2rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to experience seamless delivery?</h2>
+                <p
+                    style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Join thousands of businesses and individuals who trust FastGo for their daily logistics.</p>
+                <div class="flex justify-center gap-md">
+                    <a href="register.html" class="btn btn-primary">Create Account</a>
+                    <a href="login.html" class="btn btn-secondary">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--bg-tertiary); padding: 4rem 0 2rem; border-top: 1px solid var(--glass-border);">
+        <div class="container grid md:grid-cols-4 gap-xl" style="margin-bottom: 3rem;">
+            <div>
+                <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                    <i class="fa-solid fa-bolt text-gradient"></i> FastGo
+                </a>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">Premium logistics for a fast-paced world.
+                </p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1.5rem;">Platform</h4>
+                <ul style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.875rem;">For Customers</a></li>
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.875rem;">For Riders</a></li>
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.875rem;">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1.5rem;">Company</h4>
+                <ul style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <li><a href="about.html" style="color: var(--text-secondary); font-size: 0.875rem;">About Us</a>
+                    </li>
+                    <li><a href="contact.html" style="color: var(--text-secondary); font-size: 0.875rem;">Contact</a>
+                    </li>
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.875rem;">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1.5rem;">Legal</h4>
+                <ul style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.875rem;">Terms of Service</a></li>
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.875rem;">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container"
+            style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.875rem;">
+            &copy; 2026 FastGo Delivery. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

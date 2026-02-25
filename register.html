@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FastGo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-xl);
+            position: relative;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 500px;
+            padding: 3rem 2rem;
+            text-align: center;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob-bg blob-2" style="top: -10%; left: -10%;"></div>
+    <div class="blob-bg blob-1" style="bottom: -10%; right: -10%;"></div>
+
+    <div class="auth-container">
+        <a href="index.html"
+            style="position: absolute; top: 2rem; left: 2rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+
+        <div class="glass-card auth-card slide-up">
+            <a href="index.html" class="logo justify-center" style="margin-bottom: 1.5rem; font-size: 2rem;">
+                <i class="fa-solid fa-bolt text-gradient"></i> FastGo
+            </a>
+
+            <h2 style="margin-bottom: 0.5rem;">Create an Account</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.875rem;">Join FastGo and
+                experience seamless logistics.</p>
+
+            <div id="errorAlert"
+                style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: var(--danger); padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-size: 0.875rem;">
+                <!-- Error message goes here -->
+            </div>
+
+            <form id="registerForm" style="text-align: left;">
+
+                <div class="grid grid-cols-2 gap-md">
+                    <div class="input-group" style="grid-column: span 2;">
+                        <label class="input-label" for="role">I want to...</label>
+                        <div style="position: relative;">
+                            <select id="role" class="input-field"
+                                style="appearance: none; cursor: pointer; background-color: var(--bg-secondary);"
+                                required>
+                                <option value="customer">Use FastGo to send packages (Customer)</option>
+                                <option value="rider">Deliver packages and earn money (Rider)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down"
+                                style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="name">Full Name</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-user"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="text" id="name" class="input-field" placeholder="John Doe" required
+                            style="padding-left: 2.5rem;">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="email">Email Address</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-envelope"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="email" id="email" class="input-field" placeholder="Enter your email" required
+                            style="padding-left: 2.5rem;">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="password">Password</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-lock"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="password" id="password" class="input-field" placeholder="Create a password"
+                            required style="padding-left: 2.5rem; padding-right: 2.5rem;" minlength="6">
+                        <i class="fa-solid fa-eye-slash" id="toggleRegPassword"
+                            style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); cursor: pointer;"
+                            onclick="
+                            const pwd = document.getElementById('password');
+                            const icon = document.getElementById('toggleRegPassword');
+                            if (pwd.type === 'password') {
+                                pwd.type = 'text';
+                                icon.classList.replace('fa-eye-slash', 'fa-eye');
+                            } else {
+                                pwd.type = 'password';
+                                icon.classList.replace('fa-eye', 'fa-eye-slash');
+                            }
+                        "></i>
+                    </div>
+                </div>
+
+                <div id="registrationFields">
+                    <div class="input-group"
+                        style="margin-top: 1.5rem; flex-direction: row; gap: 0.5rem; align-items: start;">
+                        <input type="checkbox" id="terms" required style="margin-top: 0.25rem;">
+                        <label for="terms" style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">
+                            I agree to FastGo's <a href="#" style="color: var(--brand-primary);">Terms of Service</a>
+                            and <a href="#" style="color: var(--brand-primary);">Privacy Policy</a>.
+                        </label>
+                    </div>
+
+                    <button type="button" id="initRegisterBtn" class="btn btn-primary"
+                        style="width: 100%; margin-top: 1rem; padding: 0.875rem;">Create Account</button>
+                </div>
+
+                <div id="otpSection" style="display: none; margin-top: 1rem;">
+                    <div
+                        style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: var(--radius-md); border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 1.5rem; text-align: center;">
+                        <i class="fa-solid fa-envelope-circle-check"
+                            style="font-size: 2rem; color: var(--success); margin-bottom: 0.5rem;"></i>
+                        <p style="font-size: 0.875rem; color: var(--text-primary);">Verification code sent!</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary);">Please check your email and enter
+                            the 4-digit code below.</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" style="text-align: center;">Enter OTP</label>
+                        <div class="flex justify-center gap-sm" style="margin-bottom: 1rem;">
+                            <input type="text" class="input-field otp-input" maxlength="1"
+                                style="width: 50px; height: 50px; text-align: center; font-size: 1.5rem; font-weight: bold; padding: 0;"
+                                id="otp1">
+                            <input type="text" class="input-field otp-input" maxlength="1"
+                                style="width: 50px; height: 50px; text-align: center; font-size: 1.5rem; font-weight: bold; padding: 0;"
+                                id="otp2">
+                            <input type="text" class="input-field otp-input" maxlength="1"
+                                style="width: 50px; height: 50px; text-align: center; font-size: 1.5rem; font-weight: bold; padding: 0;"
+                                id="otp3">
+                            <input type="text" class="input-field otp-input" maxlength="1"
+                                style="width: 50px; height: 50px; text-align: center; font-size: 1.5rem; font-weight: bold; padding: 0;"
+                                id="otp4">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="verifyOtpBtn" class="btn btn-primary"
+                        style="width: 100%; padding: 0.875rem;">Verify & Complete Registration</button>
+
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <a href="#" style="font-size: 0.75rem; color: var(--text-muted);"
+                            onclick="location.reload()">Change Email</a>
+                    </div>
+                </div>
+
+                <!-- Hidden submit button to allow native form validation before OTP -->
+                <button type="submit" id="hiddenSubmitBtn" style="display: none;"></button>
+            </form>
+
+            <script>
+                // OTP Input Logic
+                const otpInputs = document.querySelectorAll('.otp-input');
+                otpInputs.forEach((input, index) => {
+                    input.addEventListener('keyup', (e) => {
+                        if (e.key >= 0 && e.key <= 9) {
+                            if (index < otpInputs.length - 1) {
+                                otpInputs[index + 1].focus();
+                            }
+                        } else if (e.key === 'Backspace') {
+                            if (index > 0) {
+                                otpInputs[index - 1].focus();
+                            }
+                        }
+                    });
+                });
+            </script>
+
+            <p style="margin-top: 2rem; font-size: 0.875rem; color: var(--text-secondary);">
+                Already have an account? <a href="login.html"
+                    style="color: var(--brand-primary); font-weight: 600;">Sign in here</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+
+</html>

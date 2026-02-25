@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - FastGo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            overflow-y: hidden;
+            /* Prevent full body scroll, rely on main area */
+        }
+
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            z-index: 50;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .dashboard-nav {
+            padding: var(--space-md) 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .dashboard-nav ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dashboard-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem var(--space-xl);
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .dashboard-nav a:hover,
+        .dashboard-nav a.active {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--brand-primary);
+            border-left-color: var(--brand-primary);
+        }
+
+        .sidebar-footer {
+            padding: var(--space-xl);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .topbar {
+            height: 80px;
+            padding: 0 var(--space-xl);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .dashboard-view {
+            display: none;
+            padding: var(--space-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .dashboard-view.active-view {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            .dashboard-nav {
+                display: flex;
+                overflow-x: auto;
+                padding: 0;
+                white-space: nowrap;
+            }
+
+            .dashboard-nav ul {
+                flex-direction: row;
+            }
+
+            .dashboard-nav a {
+                border-right: 3px solid transparent;
+                /* Bottom borders aren't simple without changing height, using background */
+                border-left: none;
+            }
+
+            .dashboard-nav a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--brand-primary);
+            }
+
+            body {
+                overflow-y: auto;
+            }
+
+            .main-content {
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo" style="font-size: 1.5rem;">
+                    <i class="fa-solid fa-bolt text-gradient"></i> FastGo
+                </a>
+            </div>
+
+            <nav class="dashboard-nav">
+                <ul>
+                    <li><a href="#" data-view="view-overview" class="active"><i class="fa-solid fa-house"></i>
+                            Overview</a></li>
+                    <li><a href="#" data-view="view-create"><i class="fa-solid fa-plus-circle"></i> Create Delivery</a>
+                    </li>
+                    <li><a href="#" data-view="view-track"><i class="fa-solid fa-location-crosshairs"></i> Track
+                            Order</a></li>
+                    <li><a href="#" data-view="view-history"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+                    </li>
+                    <li><a href="#" data-view="view-settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary"
+                    style="width: 100%; display: flex; gap: 0.5rem; justify-content: center;" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content relative">
+            <div class="blob-bg blob-2" style="top: -20%; right: -10%; opacity: 0.2;"></div>
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div>
+                    <h2 style="font-size: 1.25rem; margin: 0;">Dashboard</h2>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.875rem; font-weight: 600;" class="user-name-display">Loading...</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary);">Customer Account</p>
+                    </div>
+                    <div
+                        style="width: 40px; height: 40px; border-radius: 50%; background: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white;">
+                        C
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW: Overview -->
+            <section id="view-overview" class="dashboard-view active-view">
+                <div style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Welcome back, <span
+                            class="text-gradient user-name-display">User</span>!</h1>
+                    <p style="color: var(--text-secondary);">Here's what's happening with your deliveries today.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-lg" style="margin-bottom: 3rem;">
+                    <div class="glass-card"
+                        style="padding: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.25rem;">Active
+                                Deliveries</p>
+                            <h3 style="font-size: 1.5rem;">2</h3>
+                        </div>
+                        <div
+                            style="width: 48px; height: 48px; border-radius: 50%; background: rgba(249, 115, 22, 0.1); color: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-card"
+                        style="padding: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                Completed</p>
+                            <h3 style="font-size: 1.5rem;">14</h3>
+                        </div>
+                        <div
+                            style="width: 48px; height: 48px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-card"
+                        style="padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; border-color: var(--brand-primary); background: linear-gradient(135deg, var(--glass-bg), rgba(249,115,22,0.1)); transition: all 0.3s;"
+                        onclick="document.querySelector('[data-view=\'view-create\']').click()">
+                        <div>
+                            <p
+                                style="color: var(--text-primary); font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem;">
+                                Create New</p>
+                            <p style="color: var(--brand-primary); font-size: 0.875rem;">Delivery Request</p>
+                        </div>
+                        <div
+                            style="width: 48px; height: 48px; border-radius: 50%; background: var(--brand-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Your Active Deliveries</h3>
+                    <div id="active-deliveries-list">
+                        <!-- Data injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Create Delivery -->
+            <section id="view-create" class="dashboard-view">
+                <div style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Create Delivery</h2>
+                    <p style="color: var(--text-secondary);">Fill in the details below to request a courier.</p>
+                </div>
+
+                <div class="glass-card" style="max-width: 800px;">
+                    <form id="createDeliveryForm">
+                        <h4
+                            style="margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--glass-border); color: var(--brand-primary);">
+                            1. Route Details</h4>
+                        <div class="grid md:grid-cols-2 gap-md" style="margin-bottom: 2rem;">
+                            <div class="input-group">
+                                <label class="input-label" for="pickup">Pickup Address</label>
+                                <div style="position: relative;">
+                                    <i class="fa-solid fa-location-dot"
+                                        style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                                    <input type="text" id="pickup" class="input-field"
+                                        placeholder="14 Broad Street, Lagos Island" required
+                                        style="padding-left: 2.5rem;">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label" for="dropoff">Dropoff Address</label>
+                                <div style="position: relative;">
+                                    <i class="fa-regular fa-paper-plane"
+                                        style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--brand-primary);"></i>
+                                    <input type="text" id="dropoff" class="input-field" placeholder="Wuse Zone 2, Abuja"
+                                        required style="padding-left: 2.5rem; border-color: rgba(249, 115, 22, 0.3);">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4
+                            style="margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--glass-border); color: var(--brand-primary);">
+                            2. Package Details</h4>
+                        <div class="grid md:grid-cols-2 gap-md" style="margin-bottom: 2rem;">
+                            <div class="input-group">
+                                <label class="input-label" for="itemType">Item Type</label>
+                                <select id="itemType" class="input-field" style="background-color: var(--bg-tertiary);"
+                                    required>
+                                    <option value="Documents">Documents</option>
+                                    <option value="Small Box">Small Box (up to 2kg)</option>
+                                    <option value="Medium Box">Medium Box (up to 5kg)</option>
+                                    <option value="Large Box">Large Box (up to 15kg)</option>
+                                    <option value="Fragile">Fragile Electronics/Glass</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label" for="weight">Estimated Weight (kg)</label>
+                                <input type="number" id="weight" class="input-field" placeholder="e.g. 1.5" min="0.1"
+                                    step="0.1" required>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: rgba(249, 115, 22, 0.05); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid rgba(249, 115, 22, 0.2); margin-bottom: 2rem;">
+                            <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                                Estimated Price</p>
+                            <h2 style="font-size: 2.5rem; color: var(--brand-primary); margin: 0;">₦--.--</h2>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Price will be
+                                calculated exactly upon submission based on distance.</p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary"
+                            style="padding: 1rem 2rem; width: 100%; font-size: 1.125rem;">
+                            Confirm Request
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- VIEW: Track Order -->
+            <section id="view-track" class="dashboard-view">
+                <div style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Track Order</h2>
+                    <p style="color: var(--text-secondary);">Enter your tracking ID to see live updates.</p>
+                </div>
+
+                <div class="glass-card" style="max-width: 600px; margin-bottom: 2rem;">
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <div class="flex gap-sm">
+                            <input type="text" class="input-field" placeholder="e.g. DEL-1002" style="flex-grow: 1;">
+                            <button class="btn btn-primary">Track</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulated Map Placeholder for MVP -->
+                <div class="glass-card"
+                    style="height: 450px; background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.95)); position: relative; overflow: hidden; border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                    <!-- Map Grid Background -->
+                    <div
+                        style="position: absolute; inset: 0; background-image: radial-gradient(circle, var(--glass-border) 1px, transparent 1px); background-size: 24px 24px; opacity: 0.2;">
+                    </div>
+
+                    <!-- Route Line -->
+                    <div
+                        style="position: absolute; top: 50%; left: 15%; right: 15%; height: 4px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; transform: translateY(-50%); z-index: 1;">
+                        <!-- Progress Line -->
+                        <div
+                            style="position: absolute; top: 0; left: 0; bottom: 0; width: 65%; background: var(--brand-primary); border-radius: 2px; box-shadow: 0 0 10px var(--brand-primary); transition: width 1s;">
+                        </div>
+                    </div>
+
+                    <!-- Pickup Point -->
+                    <div
+                        style="position: absolute; top: 50%; left: 15%; transform: translate(-50%, -50%); z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                        <div
+                            style="width: 24px; height: 24px; border-radius: 50%; background: var(--success); border: 4px solid var(--bg-primary); padding: 4px; box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);">
+                        </div>
+                        <p style="margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; color: white;">Pickup Point
+                        </p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">10:30 AM</p>
+                    </div>
+
+                    <!-- Current Location Rider (Animated) -->
+                    <div
+                        style="position: absolute; top: calc(50% - 20px); left: 60%; z-index: 3; display: flex; flex-direction: column; align-items: center;">
+                        <div style="position: relative;">
+                            <!-- Pulse Effect -->
+                            <div
+                                style="position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px; border-radius: 50%; background: var(--brand-primary); opacity: 0.3; animation: pulse 1.5s infinite; z-index: -1;">
+                            </div>
+                            <!-- Icon -->
+                            <div
+                                style="width: 40px; height: 40px; border-radius: 50%; background: var(--brand-primary); border: 3px solid var(--bg-primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; box-shadow: 0 4px 15px rgba(249, 115, 22, 0.6);">
+                                <i class="fa-solid fa-motorcycle"></i>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: rgba(9, 9, 11, 0.85); padding: 0.5rem 1rem; border-radius: var(--radius-full); margin-top: 1rem; border: 1px solid var(--brand-primary); display: flex; align-items: center; gap: 0.5rem; backdrop-filter: blur(8px);">
+                            <div
+                                style="width: 8px; height: 8px; border-radius: 50%; background: var(--brand-primary); box-shadow: 0 0 8px var(--brand-primary); animation: pulse 1s infinite alternate;">
+                            </div>
+                            <span style="font-size: 0.875rem; font-weight: 600; color: white;">En Route - 4 mins
+                                away</span>
+                        </div>
+                    </div>
+
+                    <!-- Dropoff Point -->
+                    <div
+                        style="position: absolute; top: 50%; right: 15%; transform: translate(50%, -50%); z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                        <div
+                            style="width: 24px; height: 24px; border-radius: 50%; background: var(--bg-tertiary); border: 4px solid var(--text-muted);">
+                        </div>
+                        <p
+                            style="margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--text-secondary);">
+                            Dropoff</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Est. 11:15 AM</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- VIEW: History -->
+            <section id="view-history" class="dashboard-view">
+                <div style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Order History</h2>
+                    <p style="color: var(--text-secondary);">Review your past shipments and invoices.</p>
+                </div>
+
+                <div class="glass-card" style="padding: 0;">
+                    <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
+                        <i class="fa-solid fa-clock-rotate-left"
+                            style="font-size: 3rem; margin-bottom: 1rem; color: var(--glass-border);"></i>
+                        <p>No past deliveries yet.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>

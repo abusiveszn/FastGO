@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FastGo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-xl);
+            position: relative;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 3rem 2rem;
+            text-align: center;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2" style="left: 60%; top: 40%;"></div>
+
+    <div class="auth-container">
+        <!-- Back button -->
+        <a href="index.html"
+            style="position: absolute; top: 2rem; left: 2rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem; font-weight: 500;"
+            class="hover:text-primary">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+
+        <div class="glass-card auth-card slide-up">
+            <a href="index.html" class="logo justify-center" style="margin-bottom: 2rem; font-size: 2rem;">
+                <i class="fa-solid fa-bolt text-gradient"></i> FastGo
+            </a>
+
+            <h2 style="margin-bottom: 0.5rem;">Welcome Back</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.875rem;">Sign in to continue to
+                your dashboard</p>
+
+            <div id="errorAlert"
+                style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: var(--danger); padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-size: 0.875rem;">
+                <!-- Error message goes here -->
+            </div>
+
+            <form id="loginForm" style="text-align: left;">
+                <div class="input-group">
+                    <label class="input-label" for="email">Email Address</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-envelope"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="email" id="email" class="input-field" placeholder="Enter your email" required
+                            style="padding-left: 2.5rem;" autocomplete="email" value="customer@test.com">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="flex justify-between items-center">
+                        <label class="input-label" for="password">Password</label>
+                        <a href="#" style="font-size: 0.75rem; color: var(--brand-primary); font-weight: 500;">Forgot
+                            password?</a>
+                    </div>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-lock"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="password" id="password" class="input-field" placeholder="Enter your password"
+                            required style="padding-left: 2.5rem; padding-right: 2.5rem;"
+                            autocomplete="current-password" value="password123">
+                        <i class="fa-solid fa-eye-slash" id="togglePassword"
+                            style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); cursor: pointer;"
+                            onclick="
+                            const pwd = document.getElementById('password');
+                            const icon = document.getElementById('togglePassword');
+                            if (pwd.type === 'password') {
+                                pwd.type = 'text';
+                                icon.classList.replace('fa-eye-slash', 'fa-eye');
+                            } else {
+                                pwd.type = 'password';
+                                icon.classList.replace('fa-eye', 'fa-eye-slash');
+                            }
+                        "></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; margin-top: 1rem; padding: 0.875rem;">Sign In</button>
+            </form>
+
+            <p style="margin-top: 2rem; font-size: 0.875rem; color: var(--text-secondary);">
+                Don't have an account? <a href="register.html"
+                    style="color: var(--brand-primary); font-weight: 600;">Create one</a>
+            </p>
+
+            <div
+                style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--glass-border); text-align: left; font-size: 0.75rem; color: var(--text-muted);">
+                <p style="margin-bottom: 0.5rem; font-weight: 600;">Demo Accounts:</p>
+                <p>Admin: admin@fastgo.com / password123</p>
+                <p>Customer: customer@test.com / password123</p>
+                <p>Rider: rider@test.com / password123</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+
+</html>
